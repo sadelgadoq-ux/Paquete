@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Mensajeros Urbanos{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+    <div class="container auth-container">
+        <form class="auth-card" method="post">
+            <span class="eyebrow">Acceso interno</span>
+            <h1>Inicia sesion</h1>
+            <p>Ingresa con las credenciales del equipo operativo.</p>
+
+            <label for="username">Usuario</label>
+            <input id="username" name="username" type="text" placeholder="admin" required>
+
+            <label for="password">Contrasena</label>
+            <input id="password" name="password" type="password" placeholder="********" required>
+
+            <button class="button full" type="submit">Entrar al panel</button>
+
+            <div class="demo-access">
+                <span>Demo:</span>
+                <strong>admin / admin123</strong>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

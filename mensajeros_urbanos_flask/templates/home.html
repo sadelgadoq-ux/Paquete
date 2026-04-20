@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio | Mensajeros Urbanos{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="eyebrow">Logistica urbana inteligente</span>
+            <h1>Entregas rapidas, seguras y visibles en toda la ciudad</h1>
+            <p>
+                Coordinamos mensajeros urbanos para empresas y clientes particulares con trazabilidad,
+                tiempos optimizados y cobertura en puntos clave de la zona metropolitana.
+            </p>
+            <div class="hero-actions">
+                <a class="button" href="{{ url_for('login') }}">Acceder al panel</a>
+                <a class="button secondary" href="#servicios">Ver servicios</a>
+            </div>
+            <div class="stats">
+                <article>
+                    <strong>+1.200</strong>
+                    <span>entregas mensuales</span>
+                </article>
+                <article>
+                    <strong>98%</strong>
+                    <span>cumplimiento en tiempo</span>
+                </article>
+                <article>
+                    <strong>24/7</strong>
+                    <span>atencion operativa</span>
+                </article>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h2>Centro de operaciones</h2>
+            <p>Controla tus rutas, tiempos de entrega y costos desde una sola plataforma.</p>
+            <ul>
+                <li>Recojidas inmediatas</li>
+                <li>Entregas programadas</li>
+                <li>Notificaciones en tiempo real</li>
+                <li>Soporte para comercios y oficinas</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="servicios" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Servicios</span>
+            <h2>Soluciones para cada tipo de envio</h2>
+        </div>
+        <div class="cards">
+            {% for service in services %}
+                <article class="service-card">
+                    <span class="tag">{{ service.eta }}</span>
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.description }}</p>
+                    <strong>{{ service.price }}</strong>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="mapa" class="section muted">
+    <div class="container two-columns">
+        <div>
+            <div class="section-heading">
+                <span class="eyebrow">Cobertura</span>
+                <h2>Mapa de operacion urbana</h2>
+            </div>
+            <p>
+                Cubrimos corredores empresariales, zonas comerciales y barrios residenciales con
+                alta demanda de entregas. Nuestro equipo prioriza rutas de acceso rapido para mejorar
+                la promesa de servicio.
+            </p>
+            <ul class="coverage-list">
+                <li>Centro y zona financiera</li>
+                <li>Distritos comerciales y gastronomicos</li>
+                <li>Rutas universitarias y residenciales</li>
+                <li>Aliados para ultima milla</li>
+            </ul>
+        </div>
+        <div class="map-frame">
+            <iframe
+                title="Mapa de cobertura"
+                src="https://www.google.com/maps?q=Bogota&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<section id="costos" class="section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Costos</span>
+            <h2>Tarifas claras para operar sin sorpresas</h2>
+        </div>
+        <div class="pricing-grid">
+            <article class="pricing-card featured">
+                <h3>Plan PyME</h3>
+                <p>Ideal para negocios locales que necesitan entregas recurrentes.</p>
+                <strong>$180.000 COP / mes</strong>
+                <span>Incluye 15 servicios urbanos</span>
+            </article>
+            <article class="pricing-card">
+                <h3>Servicio por demanda</h3>
+                <p>Paga solo por cada solicitud con soporte y trazabilidad.</p>
+                <strong>Desde $12.000 COP</strong>
+                <span>Sin permanencia</span>
+            </article>
+            <article class="pricing-card">
+                <h3>Cuenta corporativa</h3>
+                <p>Rutas programadas y facturacion consolidada para empresas.</p>
+                <strong>Tarifa personalizada</strong>
+                <span>Segun volumen y cobertura</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="solicitudes" class="section muted">
+    <div class="container two-columns request-layout">
+        <div>
+            <div class="section-heading">
+                <span class="eyebrow">Solicitudes</span>
+                <h2>Solicita tu servicio en linea</h2>
+            </div>
+            <p>
+                Registra una recogida o entrega y comparte los datos principales del envio.
+                El equipo operativo recibira la solicitud para coordinarla contigo.
+            </p>
+            <div class="info-stack">
+                <article class="info-box">
+                    <h3>Respuesta agil</h3>
+                    <p>Recibimos solicitudes para servicios express, programados y empresariales.</p>
+                </article>
+                <article class="info-box">
+                    <h3>Datos esenciales</h3>
+                    <p>Direccion de origen, destino, contacto y tipo de servicio en un mismo formulario.</p>
+                </article>
+            </div>
+        </div>
+        <form class="request-form" method="post" action="{{ url_for('create_request') }}">
+            <label for="customer_name">Nombre completo</label>
+            <input id="customer_name" name="customer_name" type="text" required>
+
+            <label for="phone">Telefono</label>
+            <input id="phone" name="phone" type="text" required>
+
+            <label for="pickup_address">Direccion de recogida</label>
+            <input id="pickup_address" name="pickup_address" type="text" required>
+
+            <label for="delivery_address">Direccion de entrega</label>
+            <input id="delivery_address" name="delivery_address" type="text" required>
+
+            <label for="service_type">Tipo de servicio</label>
+            <select id="service_type" name="service_type" required>
+                <option value="">Selecciona una opcion</option>
+                {% for service in services %}
+                    <option value="{{ service.name }}">{{ service.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="details">Detalles adicionales</label>
+            <textarea id="details" name="details" rows="4" placeholder="Describe el paquete, horario preferido o instrucciones de acceso."></textarea>
+
+            <button class="button full" type="submit">Enviar solicitud</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

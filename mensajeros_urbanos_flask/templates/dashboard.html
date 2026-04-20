@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Panel | Mensajeros Urbanos{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container dashboard-header">
+        <div>
+            <span class="eyebrow">Panel operativo</span>
+            <h1>Bienvenido, {{ g.user["username"] }}</h1>
+            <p>Consulta rapidamente la oferta activa y la configuracion basica del servicio.</p>
+        </div>
+        <a class="button secondary" href="{{ url_for('home') }}">Volver al inicio</a>
+    </div>
+
+    <div class="container dashboard-grid">
+        <article class="info-box">
+            <h2>Estado de la base de datos</h2>
+            <p>SQLite configurado correctamente para autenticacion y catalogo de servicios.</p>
+        </article>
+        <article class="info-box">
+            <h2>Servicios activos</h2>
+            <p>{{ services|length }} servicios precargados y disponibles para consulta.</p>
+        </article>
+        <article class="info-box">
+            <h2>Disponibilidad</h2>
+            <p>Operacion urbana preparada para seguimiento de rutas y entregas diarias.</p>
+        </article>
+        <article class="info-box">
+            <h2>Solicitudes recibidas</h2>
+            <p>{{ requests|length }} solicitudes registradas desde el formulario web.</p>
+        </article>
+    </div>
+
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Catalogo</span>
+            <h2>Resumen de servicios y costos</h2>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Descripcion</th>
+                        <th>Costo</th>
+                        <th>Tiempo estimado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services %}
+                        <tr>
+                            <td>{{ service.name }}</td>
+                            <td>{{ service.description }}</td>
+                            <td>{{ service.price }}</td>
+                            <td>{{ service.eta }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="container requests-panel">
+        <div class="section-heading">
+            <span class="eyebrow">Solicitudes</span>
+            <h2>Solicitudes recientes</h2>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Telefono</th>
+                        <th>Origen</th>
+                        <th>Destino</th>
+                        <th>Servicio</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if requests %}
+                        {% for item in requests %}
+                            <tr>
+                                <td>{{ item.customer_name }}</td>
+                                <td>{{ item.phone }}</td>
+                                <td>{{ item.pickup_address }}</td>
+                                <td>{{ item.delivery_address }}</td>
+                                <td>{{ item.service_type }}</td>
+                                <td>{{ item.status }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6">Aun no hay solicitudes registradas.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

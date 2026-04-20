@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Mensajeros Urbanos{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo Mensajeros Urbanos">
+                <div>
+                    <span>Mensajeros</span>
+                    <strong>Urbanos</strong>
+                </div>
+            </a>
+            <nav class="menu">
+                <a href="{{ url_for('home') }}#servicios">Servicios</a>
+                <a href="{{ url_for('home') }}#mapa">Cobertura</a>
+                <a href="{{ url_for('home') }}#costos">Costos</a>
+                <a href="{{ url_for('home') }}#solicitudes">Solicitudes</a>
+                {% if g.user %}
+                    <a href="{{ url_for('dashboard') }}">Panel</a>
+                    <a class="button small" href="{{ url_for('logout') }}">Salir</a>
+                {% else %}
+                    <a class="button small" href="{{ url_for('login') }}">Iniciar sesion</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container flash-wrapper">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
